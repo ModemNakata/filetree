@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ upload_filenames_truncated }} - FileTree</title>
+    
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <!-- <meta property="og:url" content="https://filetree.fit/view/{{ dir_uuid }}"> -->
+    <meta property="og:url" content="https://filetree.jumpingcrab.com/view/{{ dir_uuid }}"> <!-- change domain later -->
+    <meta property="og:title" content="{{ upload_filenames_truncated }} - FileTree">
+    <meta property="og:description" content="{{ files_count }}, {{ total_size }} • {{ upload_date_short }}">
+    <!-- <meta property="og:image" content="https://filetree.fit/static/favicon-social.png"> -->
+    <meta property="og:image" content="https://filetree.jumpingcrab.com/static/favicon-social.png"> <!-- change domain later -->
+
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary">
+    <!-- <meta name="twitter:url" content="https://filetree.fit/view/{{ dir_uuid }}"> -->
+    <meta name="twitter:url" content="https://filetree.jumpingcrab.com/view/{{ dir_uuid }}"> <!-- change domain later -->
+    <meta name="twitter:title" content="{{ upload_filenames_truncated }} - FileTree">
+    <meta name="twitter:description" content="{{ files_count }} files, {{ total_size }} • {{ upload_date_short }}">
+    <!-- <meta name="twitter:image" content="https://filetree.fit/static/favicon-social.png"> -->
+    <meta property="og:image" content="https://filetree.jumpingcrab.com/static/favicon-social.png"> <!-- change domain later -->
+    <!-- fix twitter preview later -->
+
+    <link rel="stylesheet" href="/static/css/view.css?v=2">
+    <link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+</head>
+<body data-dir-uuid="{{ dir_uuid }}">
+    <div class="main-container">
+        <header class="page-header">
+            <div class="header-left">
+                <a href="/" class="header-link">upload</a>
+            </div>
+            <div class="header-right">
+                <span class="desktop-hint">ctrl + mousewheel to adjust size</span>
+                <a href="/account" class="header-link" id="account-link-container">account</a>
+            </div>
+        </header>
+        <div class="sub-header">
+            <div class="upload-date">{{ upload_date_short }}</div>
+            <a id="report-abuse-button" class="header-link" {% if is_owner %}style="display: none;"{% endif %}>report abuse</a>
+            <div class="file-stats-top">
+                <span class="files-count">{{ files_count }}</span>
+                <span class="separator">•</span>
+                <span class="total-size">{{ total_size }}</span>
+            </div>
+            <div class="file-stats-bottom">
+                <span class="views-count">{{ views }} views</span>
+            </div>
+        </div>
+        <div class="controls-section" {% if !is_owner %}style="display: none;"{% endif %}>
+            <div class="control-group">
+                <label for="visibility-toggle">Visibility:</label>
+                <div class="toggle-switch">
+                    <input type="checkbox" id="visibility-toggle" class="toggle-input" {% if !is_private %}checked{% endif %}>
+                    <label for="visibility-toggle" class="toggle-label"></label>
+                </div>
+                <div class="toggle-text-container">
+                    <span class="toggle-text-public" {% if is_private %}style="display: none;"{% endif %}>Public</span>
+                    <span class="toggle-text-private" {% if !is_private %}style="display: none;"{% endif %}>Private</span>
+                </div>
+            </div>
+            <div class="control-group" id="short-url-group" {% if is_private %}style="display: none;"{% endif %}>
+                <label for="short-url-toggle">Short URL:</label>
+                <div class="toggle-switch">
+                    <input type="checkbox" id="short-url-toggle" class="toggle-input" {% if short_url_enabled %}checked{% endif %}>
+                    <label for="short-url-toggle" class="toggle-label"></label>
+                </div>
+                <div class="toggle-text-container">
+                    <span class="toggle-text-public" {% if !short_url_enabled %}style="display: none;"{% endif %}>Enabled</span>
+                    <span class="toggle-text-private" {% if short_url_enabled %}style="display: none;"{% endif %}>Disabled</span>
+                </div>
+            </div>
+            <div class="short-url-display" id="short-url-display" {% if is_private || !short_url_enabled %}style="display: none;"{% endif %}>
+                <span class="short-url-text" data-short-url="{{ short_url }}">{{ short_url }}</span>
+            </div>
+            <div class="delete-button" id="delete-button">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-x-icon lucide-x"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+            </div>
+        </div>
+        <div class="file-container" id="file-container">
+            <!-- Files will be loaded here dynamically -->
+        </div>
+        <div id="loading" class="loading-text">Loading...</div>
+    </div>
+
+    <script src="/static/js/viewer.js?v=4"></script>
+    <script src="/static/js/auth.js?v=1"></script>
+    <script src="/static/js/view-counter.js" defer></script>
+</body>
+</html>

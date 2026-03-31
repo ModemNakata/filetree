@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact & Submit Feedback</title>
+    <link rel="stylesheet" href="/static/css/contact.css">
+    <link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+    <div class="main-container">
+        <header class="page-header">
+            <div class="header-left">
+                <a href="/" class="header-link">Home</a>
+            </div>
+            <div class="header-right">
+                <span>Contact & Submit Feedback</span>
+            </div>
+        </header>
+
+
+        <!-- Feedback Form Section -->
+        <section class="feedback-section">
+            <!-- <h2>Send Feedback</h2> -->
+
+            <form id="feedback-form" class="feedback-form">
+                <div class="form-group">
+                    <label for="message">Your Message</label>
+                    <textarea
+                        id="message"
+                        name="message"
+                        placeholder="Tell what you think..."
+                        rows="6"
+                        required
+                    ></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="feedback-type">Feedback Type</label>
+                    <select id="feedback-type" name="feedback-type" required>
+                        <option value="">Select a type...</option>
+                        <option value="bug">Bug Report</option>
+                        <option value="feature">Feature Request</option>
+                        <option value="general">General Feedback</option>
+                        <option value="abuse">Abuse/DMCA Report</option>
+                        <option value="support">Support Request</option>
+                    </select>
+                </div>
+
+                <button type="submit" class="submit-button">Send</button>
+            </form>
+
+            <p class="form-notice">Include your contact information if you'd like a response.</p>
+        </section>
+
+        <!-- Contact Information Section -->
+        <section class="contact-section">
+            <h2>Get in Touch</h2>
+
+            <div class="contact-info">
+                <!-- Email -->
+                <div class="contact-item">
+                    <h3>Email</h3>
+                    <a href="mailto:modemnakata@protonmail.com" class="contact-link">modemnakata@protonmail.com</a>
+                </div>
+
+                <!-- Telegram -->
+                <div class="contact-item">
+                    <h3>Telegram</h3>
+                    <div class="telegram-links">
+                        <a href="https://t.me/filetree" class="contact-link" target="_blank">Channel</a>
+                        <span class="link-separator">/</span>
+                        <a href="https://t.me/+4NtHAa4ZCi8zODcy" class="contact-link" target="_blank">Group</a>
+                    </div>
+                </div>
+
+                <!-- Social Media -->
+                <!-- <div class="contact-item"> -->
+                    <!-- <h3>Social Media</h3> -->
+                    <!-- <div class="social-links"> -->
+                        <!-- <a href="https://twitter.com/filetreefit" class="social-link" target="_blank" title="Twitter">𝕏</a> -->
+                        <!-- <a href="https://github.com/filetreefit" class="social-link" target="_blank" title="GitHub">GitHub</a> -->
+                        <!-- <a href="https://discord.gg/filetreefit" class="social-link" target="_blank" title="Discord">Discord</a> -->
+                    <!-- </div> -->
+                <!-- </div> -->
+            </div>
+        </section>
+
+
+    <script src="/static/js/contact.js"></script>
+</body>
+</html>

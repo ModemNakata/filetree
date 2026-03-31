@@ -1,0 +1,140 @@
+/* Modal styles */
+.modal {
+    display: none; /* Hidden by default */
+    position: fixed; /* Stay in place */
+    z-index: 1000; /* Sit on top */
+    left: 0;
+    top: 0;
+    width: 100%; /* Full width */
+    height: 100%; /* Full height */
+    overflow: auto; /* Enable scroll if needed */
+    background-color: rgba(0,0,0,0.4); /* Black w/ opacity */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.modal-content {
+    background-color: black;
+    margin: 40px auto; /* Add vertical margin for spacing */
+    padding: 20px;
+    border: 1px solid var(--primary-color);
+    width: 80%;
+    max-width: 500px;
+    max-height: 80vh; /* Limit height to 80% of viewport */
+    overflow-y: auto; /* Enable scrolling if content exceeds max height */
+    border-radius: 8px;
+    position: relative;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+}
+
+.close-button {
+    color: var(--primary-color);
+    position: absolute;
+    top: 10px;
+    right: 20px;
+    font-size: 28px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.close-button:hover,
+.close-button:focus {
+    color: white;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.settings-section {
+    margin-bottom: 20px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid #333;
+}
+
+.settings-section:last-child {
+    border-bottom: none;
+}
+
+.settings-section h3 {
+    color: var(--primary-color);
+    margin-top: 0;
+    margin-bottom: 15px;
+    text-align: center;
+}
+
+.settings-section form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.settings-section label {
+    color: #AAA;
+    margin-bottom: 5px;
+    display: block;
+}
+
+.settings-section input[type="text"],
+.settings-section input[type="password"] {
+    width: calc(100% - 22px);
+    padding: 10px;
+    border: 1px solid #555;
+    background-color: #222;
+    color: white;
+    border-radius: 4px;
+    /* font-family: '0xProto Nerd Font'; */
+    font-size: 1rem;
+}
+
+.settings-section button[type="submit"] {
+    background-color: var(--primary-color);
+    color: black;
+    border: none;
+    padding: 10px 15px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 1rem;
+    /* font-family: '0xProto Nerd Font'; */
+    margin-top: 15px;
+    transition: background-color 0.3s ease;
+}
+
+.settings-section button[type="submit"]:hover {
+    background-color: #bb9090;
+}
+
+.settings-section button[type="submit"]:disabled {
+    background-color: #555;
+    cursor: not-allowed;
+    color: #AAA;
+}
+
+.message {
+    font-size: 0.9rem;
+    margin-top: 10px;
+    text-align: center;
+}
+
+.message.success {
+    color: #4CAF50;
+}
+
+.message.error {
+    color: #f44336;
+}
+
+
+.settings-button {
+    background-color: #555; /* A neutral color */
+    color: white;
+    border: none;
+    padding: 0.75rem 1rem;
+    border-radius: 5px;
+    cursor: pointer;
+    /* font-family: '0xProto Nerd Font'; */
+    font-size: 1rem;
+}
+
+.settings-button:hover {
+    background-color: #777;
+}

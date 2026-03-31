@@ -1,0 +1,249 @@
+@font-face {
+    /* font-family: '0xProto Nerd Font'; */
+    /* src: url('../fonts/0xProtoNerdFont-Regular.ttf') format('truetype'); */
+    font-weight: normal;
+    font-style: normal;
+}
+
+:root {
+    --background-color: black;
+    --text-color: white;
+    --primary-color: #D4A5A5;
+}
+
+html {
+    /* font-family: '0xProto Nerd Font'; */
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    background-color: var(--background-color);
+    color: var(--text-color);
+}
+
+body {
+    margin: 0;
+    padding: 1rem;
+}
+
+.main-container {
+    width: 100%;
+    max-width: 900px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem; /* Adjusted gap */
+}
+
+.page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--primary-color);
+    /* margin-bottom: 1rem; */ /* Removed margin */
+}
+
+.header-left, .header-right {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.header-link {
+    color: var(--primary-color);
+    text-decoration: underline;
+}
+
+.header-link:hover {
+    text-decoration: underline;
+}
+
+.logout-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+}
+
+.content-date-joined {
+    font-size: 0.9rem;
+    color: #AAA;
+}
+
+#logout-link {
+    color: var(--primary-color);
+    text-decoration: underline;
+    font-size: 1rem;
+}
+
+#logout-link:hover {
+    text-decoration: underline;
+}
+
+.content-container {
+    padding: 2rem;
+    border: 1px solid var(--primary-color);
+    border-radius: 5px;
+}
+
+.content-container h1 {
+    margin-top: 0;
+}
+
+.content-top-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+}
+
+
+
+.storage-section {
+    margin-bottom: 1rem;
+}
+
+.storage-bar {
+    width: 100%;
+    height: 10px;
+    background-color: #333;
+    border-radius: 5px;
+    overflow: hidden;
+}
+
+.storage-bar-fill {
+    height: 100%;
+    background-color: var(--primary-color);
+    border-radius: 5px;
+}
+
+.storage-info {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.8rem;
+    margin-top: 0.5rem;
+}
+
+
+
+.uploaded-items-section {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.uploaded-items-section h2 {
+    margin-bottom: 0.5rem;
+}
+
+#uploaded-items-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.uploaded-item {
+    display: flex;
+    padding: 1rem;
+    border: 1px solid var(--primary-color);
+    border-radius: 5px;
+}
+
+.item-details {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    gap: 0.5rem; /* Space between rows */
+}
+
+.item-details-top-row,
+.item-details-bottom-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+}
+
+.item-detail {
+    /* No background or padding */
+}
+
+.item-date {
+    text-align: left;
+    flex-shrink: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    max-width: 50%;
+}
+
+.item-files {
+    width: 100%; /* Take full width */
+    text-align: left;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.item-meta {
+    text-align: right;
+    flex-shrink: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    max-width: 50%;
+}
+
+.item-views {
+    text-align: right;
+    flex-shrink: 0;
+}
+
+.item-url {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.item-url a {
+    color: var(--primary-color);
+    text-decoration: none;
+}
+
+.item-url a:hover {
+    text-decoration: underline;
+}
+
+.button-spinner {
+    display: inline-block;
+    width: 16px;
+    height: 16px;
+    border: 2px solid rgba(0, 0, 0, 0.3);
+    border-radius: 50%;
+    border-top-color: #fff; /* White spinner for contrast on dark button */
+    animation: spin 1s linear infinite;
+    -webkit-animation: spin 1s linear infinite;
+    display: none; /* Hidden by default */
+}
+
+/* Loading Spinner */
+.spinner {
+    border: 4px solid rgba(255, 255, 255, 0.3);
+    border-top: 4px solid var(--primary-color);
+    border-radius: 50%;
+    width: 30px;
+    height: 30px;
+    animation: spin 1s linear infinite;
+    display: none; /* Hidden by default */
+    margin: 2rem auto; /* Center the spinner */
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* @media (max-width: 768px) { */
+    /* .page-header { */
+        /* flex-direction: column; */
+        /* gap: 0.5rem; */
+    /* } */
+/* } */

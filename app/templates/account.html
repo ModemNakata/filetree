@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/static/css/account.css?v=1">
+    <link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+    <title>Account - FileTree</title>
+    {% if !guest_session %}
+    <link rel="stylesheet" href="/static/css/account_settings_modal.css">
+    {% else %}
+    <link rel="stylesheet" href="/static/css/claim_styles.css?v=1">
+    {% endif %}
+</head>
+<body>
+    <div class="main-container">
+        <header class="page-header">
+            <div class="header-left">
+                <a href="/" class="header-link">upload</a>
+            </div>
+            <div class="header-right">
+            </div>
+        </header>
+        <div class="logout-container">
+            <div class="content-date-joined" title="Date Joined">{{ date_joined }}</div>
+            <a href="#" id="logout-link">logout</a>
+        </div>
+        <div class="content-container">
+            <div class="content-top-row">
+                <div class="content-username">{{ username }}</div>
+                {% if !guest_session %}
+                <button type="button" class="settings-button">Settings</button>
+                {% endif %}
+            </div>
+            <div class="storage-section">
+                <div class="storage-bar">
+                    <div class="storage-bar-fill" style="width: {{ storage_percentage }}%;"></div>
+                </div>
+                <div class="storage-info">
+                    <span>{{ storage_percentage }}%</span>
+                    <span>{{ storage_used }} <br> {{ storage_free }}</span>
+                </div>
+            </div>
+        </div>
+
+        {% if guest_session %}
+        <div class="claim-button-container">
+            <div class="claim-button-wrapper">
+                <button type="button" class="claim-button">Register/Login</button>
+                <p class="claim-notice">Register with a username and password to secure your account, or log in if you already have one.</p>
+            </div>
+        </div>
+        {% else %}
+            <!-- here user can purchase more storage -->
+        {% endif %}
+
+        <div class="uploaded-items-section">
+            <h2>Uploaded dirs: {{ uploaded_count }}</h2>
+            <div id="uploaded-items-list">
+                <div id="loading-spinner" class="spinner"></div>
+            </div>
+        </div>
+    </div>
+    <script src="/static/js/account.js?v=1"></script>
+    {% if guest_session %}
+    <script src="/static/js/claim_flow.js?v=2"></script>
+    {% else %}
+    <script src="/static/js/account_settings.js"></script>
+    {% endif %}
+</body>
+</html>

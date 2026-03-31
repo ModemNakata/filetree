@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Upload - FileTree</title>
+    
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <!-- <meta property="og:url" content="https://filetree.fit/"> -->
+    <meta property="og:url" content="https://filetree.jumpingcrab.com/">
+    <meta property="og:title" content="FileTree - Simple File Sharing">
+    <meta property="og:description" content="Upload up to 10GB and a maximum of 1000 files for free.">
+    <!-- <meta property="og:image" content="https://filetree.fit/static/favicon-social.png"> -->
+    <meta property="og:image" content="https://filetree.jumpingcrab.com/static/favicon-social.png">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary">
+    <!-- <meta name="twitter:url" content="https://filetree.fit/"> -->
+    <meta name="twitter:url" content="https://filetree.jumpingcrab.com/">
+    <meta name="twitter:title" content="FileTree - Simple File Sharing">
+    <meta name="twitter:description" content="Upload up to 10GB and a maximum of 1000 files for free.">
+    <!-- <meta name="twitter:image" content="https://filetree.fit/static/favicon-social.png"> -->
+    <meta name="twitter:image" content="https://filetree.jumpingcrab.com/static/favicon-social.png">
+
+    <link rel="stylesheet" href="/static/css/home.css?v=3">
+    <link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+    <header class="page-header">
+        <div class="header-left">
+            <!-- <span class="header-hint">100GB of storage for $1/month.</span> -->
+        </div>
+        <div id="account-link-container" class="header-right" style="display: none;">
+            <a href="/account" class="header-link">account</a>
+        </div>
+    </header>
+    <div class="main-container">
+        <p class="upload-limits">Upload up to 10GB and a maximum of 1000 files.</p>
+        <form id="upload-form" action="/upload" method="post" enctype="multipart/form-data">
+            <div id="drop-zone">
+                <p>Drag & drop files here, or <span id="file-label" class="file-label">click to select</span>.</p>
+            </div>
+            <div id="file-list"></div>
+            <input type="file" name="file" id="file-input" multiple>
+            <input type="submit" value="Upload" id="upload-btn">
+            <div id="progress-container" style="display: none;">
+                <div id="progress-bar"></div>
+            </div>
+        </form>
+    </div>
+
+    <script src="/static/js/upload-handler.js?v=5"></script>
+    <script src="/static/js/auth.js?v=1"></script>
+
+    <footer class="page-footer">
+
+        <div class="donate-section">
+            <br>
+            <h4>Donate Crypto</h4>
+            <!-- <p class="donate-description">Support FileTree! Donations go directly to server expenses.</p> -->
+            <div class="crypto-addresses">
+                <div class="crypto-item">
+                    <span class="crypto-label">Monero (XMR)</span>
+                    <div class="crypto-address-container">
+                        <span class="crypto-address" data-address="89qVuLdifteRMjNGNfEsWzbgrtuTjZUeteNrsD3ZEec8jVqS4JW5su1HMkhpKWkCq87zvuSSR5NMUd8mUZJJYQyzMxTnzr2">89qVuLdifteRMjNGNfEsWzbgrtuTjZUeteNrsD3ZEec8jVqS4JW5su1HMkhpKWkCq87zvuSSR5NMUd8mUZJJYQyzMxTnzr2</span>
+                        <button class="qr-btn" data-address="89qVuLdifteRMjNGNfEsWzbgrtuTjZUeteNrsD3ZEec8jVqS4JW5su1HMkhpKWkCq87zvuSSR5NMUd8mUZJJYQyzMxTnzr2">QR</button>
+                        <button class="copy-btn">Copy</button>
+                    </div>
+                </div>
+                <div class="crypto-item">
+                    <span class="crypto-label">Bitcoin (BTC)</span>
+                    <div class="crypto-address-container">
+                        <span class="crypto-address" data-address="bc1qjxlrgd3pyx04wgljw84a4pd3dsmg8xqy80kh04">bc1qjxlrgd3pyx04wgljw84a4pd3dsmg8xqy80kh04</span>
+                        <button class="qr-btn" data-address="bc1qjxlrgd3pyx04wgljw84a4pd3dsmg8xqy80kh04">QR</button>
+                        <button class="copy-btn">Copy</button>
+                    </div>
+                </div>
+                <div class="crypto-item">
+                    <span class="crypto-label">Litecoin (LTC)</span>
+                    <div class="crypto-address-container">
+                        <span class="crypto-address" data-address="ltc1qrp5y0gep55np9uvqs7qmk98n47tweekdvzcvmz">ltc1qrp5y0gep55np9uvqs7qmk98n47tweekdvzcvmz</span>
+                        <button class="qr-btn" data-address="ltc1qrp5y0gep55np9uvqs7qmk98n47tweekdvzcvmz">QR</button>
+                        <button class="copy-btn">Copy</button>
+                    </div>
+                </div>
+                <div class="crypto-item">
+                    <span class="crypto-label">Bitcoin Cash (BCH)</span>
+                    <div class="crypto-address-container">
+                        <span class="crypto-address" data-address="qq5aus7l3yvlw0cg3tg2w4ps3mv5c0k0sq039cvt6n">qq5aus7l3yvlw0cg3tg2w4ps3mv5c0k0sq039cvt6n</span>
+                        <button class="qr-btn" data-address="qq5aus7l3yvlw0cg3tg2w4ps3mv5c0k0sq039cvt6n">QR</button>
+                        <button class="copy-btn">Copy</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-links">
+            <a href="/contact" class="footer-link">Contact & Submit Feedback</a>
+            <a href="/tos" class="footer-link">Terms of Service & Privacy Policy</a>
+        </div>
+
+        <div class="footer-section" id="usage-stats-container">
+            <div class="stats-table-container">
+                <table class="stats-table">
+                    <thead>
+                        <tr>
+                            <th>Usage Stats</th>
+                            <th></th>
+                            <th>24h Diff</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Directories</td>
+                            <td><span id="total-directories"></span></td>
+                            <td><span id="daily-directories-change"></span></td>
+                        </tr>
+                        <tr>
+                            <td>Files</td>
+                            <td><span id="total-files"></span></td>
+                            <td><span id="daily-files-change"></span></td>
+                        </tr>
+                        <tr>
+                            <td>Storage</td>
+                            <td><span id="total-storage"></span></td>
+                            <td><span id="daily-storage-change"></span></td>
+                        </tr>
+                        <tr>
+                            <td>Users</td>
+                            <td><span id="total-users"></span></td>
+                            <td><span id="daily-users-change"></span></td>
+                        </tr>
+                        <tr>
+                            <td>Registered</td>
+                            <td><span id="total-registered-users"></span></td>
+                            <td><span id="daily-registered-users-change"></span></td>
+                        </tr>
+                        <tr>
+                            <td>Views</td>
+                            <td><span id="total-views"></span></td>
+                            <td><span id="daily-views-change"></span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- soon to be implemented, keep the comments -->
+            <!-- <p>Premium users</p> -->
+            <!-- <p>Premium storage</p> -->
+            <!-- <p>Paywall sales</p> -->
+            <!-- <p>Paywall revenue $</p> -->
+        </div>
+
+        <div class="footer-section" id="changelog-container">
+            <div class="changelog-container">
+                <div id="changelog-header" data-last-updated-date="2026-03-21">
+                    <div class="changelog-title">Changelog</div>
+                    <div style="display: none;" id="changelog-container-diff" class="last-updated">updated <span id="days-ago-placeholder"></span> <span id="day-unit-placeholder"></span> ago</div>
+                </div>
+                <ul class="changelog-list">
+                    <li><span class="changelog-date">Mar 21, 2026</span><span class="changelog-text">Added social media previews. View page UI enhanced.<br>New: Crypto donations.<!-- and acquired the domain name filetree.fit.--></span></li>
+                    <li><span class="changelog-date">Feb 13, 2026</span><span class="changelog-text">Directories now show more metadata: file count, total size, and view count.</span></li>
+                    <li><span class="changelog-date">Feb 12, 2026</span><span class="changelog-text">User registration logic and settings modal.</span></li>
+                    <li><span class="changelog-date">Feb 9, 2026</span><span class="changelog-text">Added usage stats.</span></li>
+                    <li><span class="changelog-date">Feb 7, 2026</span><span class="changelog-text">Enhanced the UI for the /view/ page control panel. Added this changelog section.</span></li>
+                    <li><span class="changelog-date">Feb 5, 2026</span><span class="changelog-text">Initial release.</span></li>
+                </ul>
+            </div>
+        </div>
+
+    </footer>
+
+    <script src="/static/js/donate.js?v=1"></script>
+    <script src="/static/js/footer.js?v=2"></script> <!-- after actual footer -->
+
+</body>
+
+</html>

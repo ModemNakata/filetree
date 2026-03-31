@@ -1,0 +1,11 @@
+pub mod auth;
+pub mod feedback;
+pub mod register_login;
+pub mod report;
+pub mod settings;
+pub mod stats;
+pub mod upload_multipart;
+pub mod user;
+pub mod viewer;
+pub mod user_settings;
+pub mod views_counter;
